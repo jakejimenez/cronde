@@ -22,6 +22,8 @@ Cross-platform (macOS, Windows, Linux) menubar app providing persistent, durable
 - **Sleep detection**: Platform-specific (macOS: NSWorkspace, Windows: WM_POWERBROADCAST, Linux: D-Bus/systemd-logind) + elapsed time fallback (>90s)
 - **CLI ↔ App**: Direct SQLite access (WAL handles concurrency); `pending_triggers` table for CLI→app communication
 - **No dock icon**: macOS uses `NSApplicationActivationPolicy::Accessory`; Windows/Linux use `skipTaskbar: true`
+- **One-command install**: `install.sh` downloads release assets, installs app + CLI, runs `cronde setup`
+- **`cronde setup`**: Registers PostToolUse hook in `~/.claude/settings.json`, installs launchd plist; `--uninstall` reverses both
 
 ## Build Commands
 ```bash
@@ -86,9 +88,11 @@ cronde/
 │   ├── models.rs               # Data models (Job, Run, Settings)
 │   └── cron_utils.rs           # Cron expression utilities
 ├── cli/src/
-│   └── main.rs                 # CLI binary (clap 4)
+│   ├── main.rs                 # CLI binary (clap 4)
+│   └── setup.rs                # `cronde setup` — hook registration + launchd plist
 ├── hooks/
 │   └── cronde-intercept.sh     # Claude Code PostToolUse hook script
+├── install.sh                  # One-command macOS installer (curl | bash)
 └── resources/
     └── com.cronde.app.plist    # macOS launchd template
 ```

@@ -688,6 +688,7 @@ dependencies = [
  "chrono",
  "clap",
  "cronde-core",
+ "dirs 5.0.1",
  "serde",
  "serde_json",
  "uuid",

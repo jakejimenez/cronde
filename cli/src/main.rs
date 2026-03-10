@@ -1,3 +1,5 @@
+mod setup;
+
 use clap::{Parser, Subcommand};
 use cronde_core::db;
 use cronde_core::models::*;
@@ -63,10 +65,38 @@ enum Commands {
     ImportHook,
     /// Show scheduler status
     Status,
+    /// Configure Claude Code hook and launchd autostart
+    Setup {
+        /// Skip registering the Claude Code PostToolUse hook
+        #[arg(long)]
+        skip_hook: bool,
+        /// Skip installing the launchd autostart plist
+        #[arg(long)]
+        skip_autostart: bool,
+        /// Remove hook and launchd plist instead of installing
+        #[arg(long)]
+        uninstall: bool,
+    },
 }
 
 fn main() {
     let cli = Cli::parse();
+
+    // Setup doesn't need the database
+    if let Commands::Setup {
+        skip_hook,
+        skip_autostart,
+        uninstall,
+    } = cli.command
+    {
+        if uninstall {
+            setup::run_uninstall();
+        } else {
+            setup::run_setup(skip_hook, skip_autostart);
+        }
+        return;
+    }
+
     let db_path = db::default_db_path();
     let conn = match db::open_db(&db_path) {
         Ok(c) => c,
@@ -284,6 +314,8 @@ fn main() {
                 }
             }
         }
+
+        Commands::Setup { .. } => unreachable!("handled above"),
 
         Commands::Status => {
             let jobs = db::list_jobs(&conn).unwrap_or_default();

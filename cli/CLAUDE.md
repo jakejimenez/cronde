@@ -13,6 +13,8 @@ Standalone CLI (`cronde`) for managing scheduled jobs without the GUI. Communica
 - `cronde import [--dry-run]` — Scan Claude Code session logs (not yet implemented)
 - `cronde import-hook` — Hidden: reads PostToolUse JSON from stdin, deduplicates, inserts job
 - `cronde status` — Show scheduler status summary
+- `cronde setup` — Register Claude Code PostToolUse hook + install launchd plist (--skip-hook, --skip-autostart)
+- `cronde setup --uninstall` — Remove hook from settings.json + unload/remove launchd plist
 
 ## Key Details
 - Depends on `cronde-core` for all DB operations

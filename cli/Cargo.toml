@@ -1,0 +1,16 @@
+[package]
+name = "cronde"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cronde"
+path = "src/main.rs"
+
+[dependencies]
+cronde-core = { path = "../crates/cronde-core" }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+uuid = { version = "1", features = ["v4"] }
